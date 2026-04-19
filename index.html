@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rami Arabi Beauty Salon | Dubai</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* 
+         * DESIGN SYSTEM & VARIABLES 
+         * Theme: Rose Gold & Midnight Silk
+         */
+        :root {
+            --color-bg: #0a0a0a;
+            /* Deep charcoal/midnight */
+            --color-bg-alt: #141414;
+            /* Slightly lighter for sections */
+            --color-text-main: #f0f0f0;
+            --color-text-muted: #a0a0a0;
+
+            /* Rose Gold Palette */
+            --color-rose-gold: #b76e79;
+            --color-rose-light: #e6c2c8;
+            --color-champagne: #f7e7e6;
+            --gradient-rose-gold: linear-gradient(135deg, #e6c2c8 0%, #b76e79 50%, #e6c2c8 100%);
+
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+
+            --transition-smooth: all 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+            --shadow-gold: 0 10px 30px -10px rgba(183, 110, 121, 0.3);
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* UTILITIES */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .text-rose-gold {
+            color: var(--color-rose-gold);
+            background: var(--gradient-rose-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            border: 1px solid var(--color-rose-gold);
+            color: var(--color-rose-gold);
+            font-family: var(--font-body);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--color-rose-gold);
+            z-index: -1;
+            transition: var(--transition-smooth);
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            color: #fff;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-filled {
+            background: var(--color-rose-gold);
+            color: #fff;
+        }
+
+        .btn-filled:hover {
+            background: transparent;
+            color: var(--color-rose-gold);
+        }
+
+        /* 
+         * 1. HEADER & NAVIGATION 
+         */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 24px 0;
+            transition: var(--transition-smooth);
+            /* Glassmorphism Initial State (Transparent mostly) */
+            background: rgba(10, 10, 10, 0);
+            border-bottom: 1px solid rgba(255, 255, 255, 0);
+        }
+
+        .header.scrolled {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(183, 110, 121, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--color-rose-gold);
+            font-style: italic;
+        }
+
+        /* Desktop Nav */
+        .desktop-nav {
+            display: none;
+        }
+
+        .desktop-nav ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        .desktop-nav a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-rose-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Hamburger */
+        .mobile-toggle {
+            display: block;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Mobile Drawer */
+        .mobile-nav-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 80%;
+            height: 100vh;
+            background: var(--color-bg);
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+            padding: 80px 40px;
+            border-left: 1px solid rgba(183, 110, 121, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mobile-nav-drawer.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .mobile-nav-links a {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: #fff;
+            background: var(--gradient-rose-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mobile-socials {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .mobile-socials a {
+            font-size: 1.5rem;
+            color: var(--color-text-muted);
+        }
+
+        .mobile-socials a:hover {
+            color: var(--color-rose-gold);
+        }
+
+        /* Responsive Nav */
+        @media (min-width: 992px) {
+            .desktop-nav {
+                display: block;
+            }
+
+            .mobile-toggle {
+                display: none;
+            }
+        }
+
+        /* 
+         * 2. HERO SECTION 
+         */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            /* Offset for header */
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('about-2.avif');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            filter: brightness(0.4);
+        }
+
+        /* Cinematic Overlay */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.4) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            color: var(--color-rose-gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: none;
+            /* Hidden on mobile initially */
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 50px 0 50px 0;
+            box-shadow: -20px 20px 0 rgba(183, 110, 121, 0.2);
+            animation: fadeInRight 1.2s ease-out;
+        }
+
+        @media (min-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-image-wrapper {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+        }
+
+        /* 
+         * 3. ABOUT US 
+         */
+        .about-section {
+            background-color: var(--color-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+            height: 500px;
+        }
+
+        .about-img-main {
+            width: 80%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .about-img-overlay {
+            position: absolute;
+            bottom: -40px;
+            right: 0;
+            width: 60%;
+            height: 300px;
+            object-fit: cover;
+            border: 2px solid var(--color-rose-gold);
+            z-index: 3;
+            border-radius: 8px;
+        }
+
+        .about-text {
+            padding: 20px;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: var(--gradient-rose-gold);
+            margin: 20px 0;
+        }
+
+        @media (min-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-text {
+                padding: 0 60px;
+            }
+        }
+
+        /* 
+         * 4. SIGNATURE SERVICES 
+         */
+        .services-section {
+            background-color: var(--color-bg-alt);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            group-hover: cursor-pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .service-img-wrap {
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .service-img-wrap img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s ease;
+        }
+
+        .service-card:hover .service-img-wrap img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 30px;
+            text-align: center;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+
+        .service-content h3 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .service-link {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-rose-gold);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 
+         * 5. GALLERY (MASONRY) 
+         */
+        .gallery-section {
+            background-color: var(--color-bg);
+        }
+
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 20px;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .masonry-item img {
+            width: 100%;
+            transition: var(--transition-smooth);
+        }
+
+        .masonry-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(183, 110, 121, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .masonry-item:hover .masonry-overlay {
+            opacity: 1;
+        }
+
+        .masonry-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .instagram-icon {
+            color: #fff;
+            font-size: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+           
+            
+        }
+
+        @media (max-width: 767px) {
+    .btn-filled {
+        display: none !important;
+    }
+}
+
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        /* 
+         * 6. TESTIMONIALS 
+         */
+        .testimonials-section {
+            background-color: var(--color-bg-alt);
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--color-rose-gold);
+        }
+
+        .stars {
+            color: var(--color-rose-gold);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .quote {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .client-name {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        /* 
+         * 7. PRICING 
+         */
+        .pricing-section {
+            background-color: var(--color-bg);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-rose-gold);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-header h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-rose-gold);
+            margin-bottom: 30px;
+            font-family: var(--font-heading);
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 15px;
+            color: var(--color-text-muted);
+        }
+
+        .pricing-features i {
+            color: var(--color-rose-gold);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* 
+         * 8. EVENTS & BRIDAL FORM 
+         */
+        .events-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('about-2.avif');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(20, 20, 20, 0.9);
+            padding: 50px;
+            border-radius: 4px;
+            border: 1px solid rgba(183, 110, 121, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: var(--color-rose-gold);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* 
+         * 9. LOCATION 
+         */
+        .location-section {
+            padding: 0;
+            height: 450px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 100%;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+            /* Dark Mode Map Hack */
+            border: 0;
+        }
+
+        /* 
+         * FOOTER 
+         */
+        .footer {
+            background: #000;
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-rose-gold);
+        }
+
+        .copyright {
+            margin-top: 50px;
+            color: #555;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .developer-credit {
+            color: var(--color-rose-gold);
+            font-weight: 600;
+        }
+
+        /* 
+         * FLOATING SOCIALS 
+         */
+        .floating-socials {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 999;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--color-rose-gold);
+            color: var(--color-rose-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icon:hover {
+            background: var(--color-rose-gold);
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* 
+         * CUSTOM NOTIFICATION (TOAST) 
+         */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #fff;
+            color: var(--color-bg);
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.active {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: var(--color-rose-gold);
+        }
+
+        /* 
+         * ANIMATION UTILITIES 
+         */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <div class="container nav-container">
+            <a href="#" class="logo">Rami <span>Arabi</span></a>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a href="#contact" class="btn btn-filled">Book Appointment</a>
+
+            <!-- Mobile Toggle -->
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNav">
+        <ul class="mobile-nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-subtitle">Business Bay • Anantara/Oberoi Centre</span>
+                <h1>Redefining Elegance in the Heart of Dubai</h1>
+                <p>Experience the pinnacle of luxury beauty treatments. Where artistry meets sophistication in a
+                    sanctuary designed for the elite.</p>
+                <a href="#services" class="btn">Discover Our Services</a>
+            </div>
+            <div class="hero-image-wrapper">
+                <!-- Wedding/Bridal Portrait -->
+                <img src="hero_side.jpg" alt="Bridal Beauty" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images reveal">
+                    <img src="skin-care.avif" alt="Salon Interior"
+                        class="about-img-main">
+                    <img src="makup_class.avif" alt="Makeup Detail"
+                        class="about-img-overlay">
+                </div>
+                <div class="about-text reveal">
+                    <div class="section-header">
+                        <span class="hero-subtitle">Our Story</span>
+                        <h2>A Legacy of Beauty</h2>
+                        <div class="divider"></div>
+                    </div>
+                    <p style="margin-bottom: 20px;">Nestled in the prestigious Business Bay district at the Oberoi
+                        Centre, Rami Arabi Beauty Salon is more than a salon—it is a curated experience.</p>
+                    <p style="margin-bottom: 30px;">We believe that beauty is an art form. Our master stylists and
+                        aestheticians blend cutting-edge techniques with timeless elegance to unveil your most radiant
+                        self. Whether you are walking down the aisle or preparing for a gala, we ensure every detail is
+                        perfection.</p>
+                    <a href="#contact" class="btn btn-filled">Meet The Team</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Services -->
+    <section class="section-padding services-section" id="services">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="hero-subtitle">Expertise</span>
+                <h2>Signature Services</h2>
+                <div class="divider" style="margin: 20px auto;"></div>
+            </div>
+
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card reveal">
+                    <div class="service-img-wrap">
+                        <img src="product.jpg" alt="Hairstyling">
+                    </div>
+                    <div class="service-content">
+                        <h3>Hairstyling</h3>
+                        <span class="service-link">View Details</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card reveal">
+                    <div class="service-img-wrap">
+                        <img src="product_1.avif" alt="Bridal Makeup">
+                    </div>
+                    <div class="service-content">
+                        <h3>Bridal Makeup</h3>
+                        <span class="service-link">View Details</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card reveal">
+                    <div class="service-img-wrap">
+                        <img src="product_2.avif" alt="Skin Care">
+                    </div>
+                    <div class="service-content">
+                        <h3>Skin Care</h3>
+                        <span class="service-link">View Details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section-padding gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="hero-subtitle">Portfolio</span>
+                <h2>Transformation Gallery</h2>
+                <div class="divider" style="margin: 20px auto;"></div>
+            </div>
+
+            <div class="masonry-grid">
+                <div class="masonry-item reveal">
+                    <img src="skin-care.avif" alt="Gallery 1">
+                    <div class="masonry-overlay"><i class="fab fa-instagram instagram-icon"></i></div>
+                </div>
+                <div class="masonry-item reveal">
+                    <img src="bridal_kit.jpg" alt="Gallery 2">
+                    <div class="masonry-overlay"><i class="fab fa-instagram instagram-icon"></i></div>
+                </div>
+                <div class="masonry-item reveal">
+                    <img src="makup_class.avif" alt="Gallery 3">
+                    <div class="masonry-overlay"><i class="fab fa-instagram instagram-icon"></i></div>
+                </div>
+                <div class="masonry-item reveal">
+                    <img src="product_3.jpg" alt="Gallery 4">
+                    <div class="masonry-overlay"><i class="fab fa-instagram instagram-icon"></i></div>
+                </div>
+                <div class="masonry-item reveal">
+                    <img src="about-2.avif" alt="Gallery 5">
+                    <div class="masonry-overlay"><i class="fab fa-instagram instagram-icon"></i></div>
+                </div>
+                <div class="masonry-item reveal">
+                    <img src="hero_side.jpg" alt="Gallery 6">
+                    <div class="masonry-overlay"><i class="fab fa-instagram instagram-icon"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding testimonials-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="hero-subtitle">Client Love</span>
+                <h2>Voices of Elegance</h2>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"The most luxurious experience I've ever had. Rami and his team transformed my look
+                        completely for my wedding day."</p>
+                    <p class="client-name">— Sarah Al-Mansoori</p>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Attention to detail is impeccable. The ambiance of the salon in Oberoi Centre
+                        matches the high-end service."</p>
+                    <p class="client-name">— Jessica Williams</p>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"I've never felt so beautiful. The rose gold theme and interior design is just
+                        stunning."</p>
+                    <p class="client-name">— Aisha Khoury</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section-padding pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="hero-subtitle">Investment</span>
+                <h2>Elite Bridal Packages</h2>
+                <div class="divider" style="margin: 20px auto;"></div>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Package 1 -->
+                <div class="pricing-card reveal">
+                    <div class="pricing-header">
+                        <h3>The Radiance</h3>
+                        <div class="price">2,500 AED</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Trial Makeup Session</li>
+                        <li><i class="fas fa-check"></i> Wedding Day Makeup</li>
+                        <li><i class="fas fa-check"></i> Lash Application</li>
+                        <li><i class="fas fa-check"></i> Complimentary Skincare Set</li>
+                    </ul>
+                    <a href="#contact" class="btn">Book Now</a>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="pricing-card reveal" style="border-color: var(--color-rose-gold);">
+                    <div class="pricing-header">
+                        <h3>The Sovereign</h3>
+                        <div class="price">4,500 AED</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 2 Trial Sessions</li>
+                        <li><i class="fas fa-check"></i> Wedding Day Makeup & Hair</li>
+                        <li><i class="fas fa-check"></i> Engagement Party Look</li>
+                        <li><i class="fas fa-check"></i> Champagne Service</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-filled">Book Now</a>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="pricing-card reveal">
+                    <div class="pricing-header">
+                        <h3>The Dynasty</h3>
+                        <div class="price">7,000 AED</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited Trials</li>
+                        <li><i class="fas fa-check"></i> Full Bridal Party (3 people)</li>
+                        <li><i class="fas fa-check"></i> Photographer Coordination</li>
+                        <li><i class="fas fa-check"></i> VIP Private Suite</li>
+                    </ul>
+                    <a href="#contact" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events & Contact Form -->
+    <section class="section-padding events-section" id="contact">
+        <div class="container">
+            <div class="form-container reveal">
+                <div class="section-header" style="text-align: center;">
+                    <h2 style="color: #fff;">Begin Your Journey</h2>
+                    <p style="color: #ccc;">Reserve your appointment for a consultation.</p>
+                    <div class="divider" style="margin: 20px auto;"></div>
+                </div>
+
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-control" required style="color: #fff;">
+                            <option value="" disabled selected>Select Service Interest</option>
+                            <option value="bridal">Bridal Package</option>
+                            <option value="hair">Hair Styling</option>
+                            <option value="makeup">Makeup</option>
+                            <option value="skincare">Skincare</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-filled" style="width: 100%;">Request Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Map -->
+    <section class="location-section" id="location">
+        <!-- Dark themed map using CSS filter on standard iframe -->
+        <iframe class="map-frame"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.178510338606!2d55.26466351501162!3d25.197197983894975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43348a67e24b%3A0xff45e502e1ceb7e2!2sOberoi%2C%20Business%20Bay%20-%20Dubai!5e0!3m2!1sen!2sae!4v1625680000000!5m2!1sen!2sae"
+            allowfullscreen="" loading="lazy">
+        </iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">Rami <span>Arabi</span></div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Rami Arabi Beauty Salon. All Rights Reserved.</p>
+                <p style="margin-top: 5px; opacity: 0.6;">Developed By <span class="developer-credit">Techyora</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Socials -->
+    <div class="floating-socials">
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Request Sent Successfully! We will contact you shortly.</span>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Header Scroll Effect (Sticky Logic)
+            const header = document.getElementById('mainHeader');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Mobile Navigation Logic
+            const mobileToggle = document.getElementById('mobileToggle');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+
+            // Toggle Drawer
+            mobileToggle.addEventListener('click', () => {
+                mobileNav.classList.toggle('active');
+
+                // Switch icon
+                const icon = mobileToggle.querySelector('i');
+                if (mobileNav.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close drawer when link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            // 3. Intersection Observer for Scroll Animations (Fade In)
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Stop observing once revealed
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15, // Trigger when 15% visible
+                rootMargin: "0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 4. Form Handling with Custom Toast
+            const bookingForm = document.getElementById('bookingForm');
+            const toast = document.getElementById('toast');
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Show custom toast
+                toast.classList.add('active');
+
+                // Hide toast after 3 seconds
+                setTimeout(() => {
+                    toast.classList.remove('active');
+                }, 4000);
+
+                // Reset form
+                bookingForm.reset();
+            });
+
+            // 5. Smooth Scroll for Anchor Links (Polyfill-like behavior)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
